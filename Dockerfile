@@ -1,24 +1,16 @@
-# Base image (OS)
-
-FROM python:3.14-slim
-
-# Working directory
+# Bring Pateela (base image)
+FROM python:3.14
 
 WORKDIR /app
-
-# Copy src code to container
-
+# Add Doodh, Panni, chaipatti (Application code)
 COPY . .
 
-# Run the build commands
+#add cheeni ,elaichi, adrack, nimik ( Installing dependencies)
+RUN pip3 install -r requirements.txt
 
-RUN pip install -r requirements.txt
-
-# expose port 80
-
+#chai kaha pe milegi which port will this app run on
 EXPOSE 80
 
-# serve the app / run the app (keep it running)
-
+# Run the code 
 CMD ["python","run.py"]
 
